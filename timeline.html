@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our Story — The Memory Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<!-- =====================================================================
+     MEMORY DATA  —  the ONLY block you need to edit to add memories.
+     (When integrating, move this block into its own memories.js file.)
+
+     photo : path to the picture, e.g. "photos/rangotsava.jpg".
+             Leave "" and a placeholder polaroid is shown.
+     chat  : optional conversation snippet [{ who: "Me", text: "..." }]
+     note  : optional hidden handwritten note ("" = none)
+     Memories are drawn in this order, top to bottom.
+====================================================================== -->
+<script id="memory-data">
+window.MEMORIES = [
+  {
+    id: "chairs",
+    date: "April 05, 2026",
+    title: "Where It All Began",
+    photo: "photos/01-chairs.jpg", pos: "50% 50%",
+    alt: "Us sitting on red chairs, 5th April 2026",
+    description: "5th April 2026. The Night , U And ME, and it all started from here.",
+    story: "This is where it all started. Just the two of us",
+    margin: "it all started here"
+  },
+  {
+    id: "first-picture",
+    date: "Before Ekatva",
+    title: "The First Picture",
+    photo: "photos/02-first-picture.jpg", pos: "50% 8%",
+    alt: "The first picture I ever captured of you",
+    description: "Before Ekatva, this is the very first picture of you that I captured.",
+    story: "The first picture of you I ever clicked, in the brown t-shirt, before Ekatva.",
+    margin: "the very first click"
+  },
+  {
+    id: "rangotsava",
+    date: "April 25, 2026",
+    title: "Rangotsava",
+    photo: "photos/03-rangotsava.jpg", pos: "50% 40%",
+    alt: "Our selfie at Rangotsava",
+    description: "Rangotsava, 25th April. You in your black dress, and our selfie together.",
+    story: "Rangotsava, 25th April 2026. You wore your black dress, and we took this selfie together.",
+    margin: "25th April"
+  },
+  {
+    id: "biryani",
+    date: "April 26, 2026",
+    title: "The Biryani Day",
+    photo: "photos/04-biryani.jpg", pos: "50% 73%",
+    alt: "The biryani plate from 26th April",
+    description: "26th April. The day I fed you a mutton piece, and then... you remember what happened.",
+    story: "The day after Rangotsava. I fed you a mutton piece from this very plate, and then what happened, happened.",
+    margin: "mutton piece, remember?"
+  },
+  {
+    id: "bracelet",
+    date: "The First Gift",
+    title: "A Bracelet for You",
+    photo: "photos/05-bracelet.jpg", pos: "50% 50%",
+    alt: "The butterfly bracelet on your wrist, our hands together",
+    description: "The first thing I ever bought for you.",
+    story: "The first thing I ever bought for you, a butterfly bracelet.",
+    margin: "my first gift for you"
+  },
+  {
+    id: "icecream",
+    date: "My Birthday",
+    title: "The Ice Cream Wrapper",
+    photo: "photos/06-icecream.jpg", pos: "50% 34%",
+    alt: "The ice cream wrapper from my birthday",
+    description: "My birthday. I still have this wrapper, kept safe with me.",
+    story: "My birthday, and the ice cream. I still have this wrapper safely with me.",
+    margin: "saved safely, still"
+  },
+  {
+    id: "juice-cafe",
+    date: "One of the Best Days",
+    title: "At the Juice Cafe",
+    photo: "photos/07-juice-cafe.jpg", pos: "50% 25%",
+    alt: "At the juice cafe in my brown sweatshirt",
+    description: "One of the best days, you and me at the juice cafe.",
+    story: "One of the best days we have had, just you and me at the juice cafe.",
+    margin: "one of the best days"
+  },
+  {
+    id: "qubool",
+    date: "Qubool Hai",
+    title: "Our Nikah, on WhatsApp",
+    photo: "photos/08-qubool.jpg", pos: "50% 50%",
+    alt: "Our WhatsApp chat where we said qubool hai",
+    description: "We both said qubool hai, three times, and the nikah happened. Right there on WhatsApp.",
+    story: "Three times we both said qubool hai, and just like that, the nikah happened, right here on WhatsApp. Tap the chats below to read them.",
+    shots: ["photos/08-qubool-chat-1.jpg", "photos/08-qubool-chat-2.jpg"],
+    margin: "qubool hai x3"
+  }
+  // To add more, copy a block above, paste it here, and edit it.
+  // pos = which part of a tall photo to show in the card, e.g. "50% 20%" (x y).
+];
+
+window.STORY_CONFIG = {
+  metOn: "2026-04-04",          // drives the "days since we met" stamp
+  strip: [],                    // optional: up to 5 photo paths for the film strip
+  endingLine: "And somehow, all these little moments became a story of their own...",
+  nextLabel: "There's More →",
+  nextHref: "butterfly.html"   // next section's id
+};
+</script>
+
+<style>
+:root{
+  --paper:#f4ead8; --paper-2:#ebdcc0; --card:#fbf5e8; --ink:#4a3b2c; --ink-soft:#7a6650;
+  --olive:#6f7448; --olive-d:#4f5434; --brown:#8a5f3c; --thread:#9b6a45; --tape:#d9c79a;
+  --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"Lora",Georgia,serif;
+  --hand:"Caveat","Bradley Hand","Segoe Script",cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--paper);overflow-x:hidden}
+
+#our-story{
+  position:relative;overflow:hidden;color:var(--ink);font-family:var(--body);
+  padding:72px 0 96px;
+  background:
+    radial-gradient(120% 60% at 50% 0%,rgba(255,250,236,.8),transparent 70%),
+    radial-gradient(90% 50% at 50% 100%,rgba(138,95,60,.16),transparent 70%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .33  0 0 0 0 .2  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.55'/></svg>"),
+    var(--paper);
+}
+#our-story *:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+
+/* ---------- heading ---------- */
+.os-head{text-align:center;padding:0 24px 40px;max-width:560px;margin:0 auto}
+.os-head .kicker{font-family:var(--hand);font-size:1.5rem;color:var(--olive-d);transform:rotate(-2deg);display:inline-block}
+.os-head h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,12vw,4.2rem);line-height:1;margin:6px 0 8px;letter-spacing:-.01em}
+.os-head .sub{font-family:var(--serif);font-style:italic;font-size:1.35rem;color:var(--brown)}
+.os-head p{margin-top:18px;font-size:1.02rem;line-height:1.7;color:var(--ink-soft)}
+
+/* ---------- scrapbook + thread ---------- */
+.scrap{position:relative;max-width:1000px;margin:0 auto;padding:30px 0 0}
+.thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+.thread .shadow{stroke:rgba(60,40,20,.22);stroke-width:3;fill:none;transform:translate(1.5px,3px)}
+.thread .line{stroke:var(--thread);stroke-width:2.4;fill:none;stroke-linecap:round}
+.thread .fiber{stroke:#d9b48a;stroke-width:.9;fill:none;stroke-dasharray:3 5;stroke-linecap:round}
+.thread .knot{fill:var(--thread);stroke:#6e4a2c;stroke-width:1}
+
+.memories{position:relative;z-index:1;display:flex;flex-direction:column;gap:88px;padding:0 0 24px}
+
+.memory{width:86%;position:relative;opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.memory.in{opacity:1;transform:none}
+.memory:nth-child(odd){margin-left:0}
+.memory:nth-child(even){margin-left:auto}
+.memory:nth-child(odd) .paper{transform:rotate(-1.4deg)}
+.memory:nth-child(even) .paper{transform:rotate(1.6deg)}
+
+.paper{
+  background:var(--card);padding:14px 14px 18px;position:relative;
+  box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 2px 3px rgba(60,40,20,.22),0 14px 28px -10px rgba(60,40,20,.35);
+  border-radius:2px;
+}
+/* pin that the thread is tied to */
+.pin{position:absolute;top:-11px;left:50%;width:22px;height:22px;margin-left:-11px;border-radius:50%;z-index:3;
+  background:radial-gradient(circle at 35% 30%,#a9ae7a,var(--olive) 55%,var(--olive-d));
+  box-shadow:0 3px 4px rgba(40,30,10,.4)}
+.pin::after{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(255,255,255,.35)}
+/* washi tape / paper clip */
+.tape{position:absolute;top:-10px;right:-14px;width:84px;height:24px;background:var(--tape);opacity:.85;transform:rotate(7deg);z-index:2;
+  mask:linear-gradient(90deg,transparent 0,#000 3px,#000 calc(100% - 3px),transparent 100%);
+  box-shadow:0 1px 2px rgba(60,40,20,.2)}
+.clip{position:absolute;top:-16px;right:26px;width:20px;height:50px;border:3px solid #a1978a;border-radius:10px;z-index:4;transform:rotate(6deg)}
+.clip::after{content:"";position:absolute;left:3px;top:10px;width:8px;height:34px;border:3px solid #a1978a;border-radius:6px}
+
+.date{font-family:var(--hand);font-size:1.45rem;color:var(--olive-d);line-height:1;padding:6px 2px 10px}
+.photo{display:block;width:100%;border:0;background:#d8c8aa;padding:0;cursor:zoom-in;position:relative;aspect-ratio:4/3.3;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(60,40,20,.18)}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.18) saturate(.92) contrast(.97);transition:transform .5s ease}
+.photo::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 38px rgba(70,45,20,.28);pointer-events:none}
+.photo .zoom{position:absolute;right:8px;bottom:8px;z-index:2;font:500 .85rem var(--hand);font-size:1.15rem;background:rgba(251,245,232,.92);color:var(--ink);padding:2px 10px;border-radius:12px}
+.photo:hover img{transform:scale(1.03)}
+.shots{display:flex;gap:10px;margin-top:14px}
+.shot{flex:1;min-width:0;border:0;padding:5px;background:#fffaf0;box-shadow:0 2px 3px rgba(60,40,20,.25),0 6px 12px rgba(60,40,20,.2);cursor:zoom-in;transform:rotate(-1deg)}
+.shot:nth-child(2){transform:rotate(1.2deg)}
+.shot img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top}
+
+.title{font-family:var(--serif);font-weight:600;font-size:1.85rem;line-height:1.1;margin:16px 2px 6px}
+.desc{font-size:1.02rem;line-height:1.65;color:var(--ink-soft);margin:0 2px}
+
+.row{display:flex;gap:10px;flex-wrap:wrap;margin:14px 2px 0;align-items:center}
+.btn{font:500 1.28rem var(--hand);background:none;border:1.5px dashed var(--brown);color:var(--brown);padding:6px 16px;border-radius:20px;cursor:pointer;min-height:44px;
+  transition:background .25s,color .25s}
+.btn:hover,.btn[aria-expanded="true"]{background:var(--brown);color:var(--card)}
+
+/* expandable story */
+.more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.more.open{grid-template-rows:1fr}
+.more>div{overflow:hidden}
+.story{padding:16px 2px 2px;font-size:1.02rem;line-height:1.75}
+.chat{margin-top:14px;display:flex;flex-direction:column;gap:7px}
+.bub{max-width:88%;padding:8px 12px;font-size:.98rem;line-height:1.45;border-radius:12px;background:#ebe3c8;border:1px solid rgba(111,116,72,.3)}
+.bub b{display:block;font:600 1.05rem var(--hand);color:var(--olive-d)}
+.bub.me{align-self:flex-end;background:#eadbc4;border-color:rgba(138,95,60,.3)}
+
+/* hidden handwritten note */
+.note{position:absolute;left:14px;right:14px;bottom:-34px;z-index:2;pointer-events:none}
+.note-wrap{position:relative}
+.sticky{
+  margin:16px 2px 0;background:#efe1a8;padding:0 14px;font-family:var(--hand);font-size:1.4rem;line-height:1.3;color:#5b4a2a;
+  max-height:0;opacity:0;overflow:hidden;transform:rotate(-1.5deg) translateY(-8px);transition:max-height .45s ease,opacity .35s,padding .35s,transform .45s;
+  box-shadow:0 3px 8px rgba(60,40,20,.2)}
+.sticky.open{max-height:200px;opacity:1;padding:12px 14px;transform:rotate(-1.5deg)}
+
+/* ---------- ending ---------- */
+.ending{position:relative;z-index:1;text-align:center;padding:78px 28px 0;max-width:520px;margin:0 auto}
+.seal{position:relative;width:78px;height:78px;margin:0 auto 26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:600 2.3rem var(--hand);color:rgba(255,236,214,.88);background:radial-gradient(circle at 35% 30%,#b27a52,#7b4a2c 58%,#552f1a);box-shadow:inset 0 0 0 5px rgba(0,0,0,.12),inset 0 0 0 7px rgba(255,220,180,.18),0 5px 10px rgba(50,30,15,.4);transform:rotate(-6deg)}
+.ending p{font-family:var(--serif);font-style:italic;font-weight:500;font-size:1.75rem;line-height:1.35}
+.next{margin-top:30px;display:inline-block;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:1.35rem;color:var(--card);
+  background:var(--olive-d);padding:14px 32px;min-height:48px;border-radius:3px;box-shadow:0 5px 0 #353822,0 12px 20px -6px rgba(40,30,10,.45);transition:transform .2s,box-shadow .2s}
+.next:active{transform:translateY(4px);box-shadow:0 1px 0 #353822}
+
+/* ---------- full-screen photo viewer ---------- */
+.viewer{position:fixed;inset:0;z-index:999;background:rgba(36,26,16,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:max(16px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom));opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.viewer.open{opacity:1;visibility:visible}
+.viewer img{max-width:100%;max-height:78vh;object-fit:contain;border:10px solid var(--card);border-bottom-width:30px;box-shadow:0 20px 50px rgba(0,0,0,.5);transform:scale(.94);transition:transform .35s}
+.viewer.open img{transform:none}
+.viewer .cap{margin-top:14px;font:500 1.5rem var(--hand);color:#f1e6cf;text-align:center}
+.viewer .x{position:absolute;top:max(12px,env(safe-area-inset-top));right:12px;width:48px;height:48px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:1.6rem;cursor:pointer}
+
+/* ---------- extras: counter, film strip, doodles, decor ---------- */
+#our-story{clip-path:polygon(0 8px,6% 2px,13% 9px,21% 3px,30% 10px,38% 4px,47% 9px,55% 2px,64% 8px,72% 3px,81% 10px,89% 4px,100% 8px,100% 100%,0 100%)}
+.bg{position:absolute;inset:0;pointer-events:none;z-index:0;--b:44px}
+.bg svg{position:absolute;width:var(--b);height:auto;opacity:.38}
+.daystamp{display:inline-flex;align-items:center;gap:12px;margin-top:22px;padding:8px 18px 8px 14px;border:2px dashed var(--olive);border-radius:6px;transform:rotate(-2deg);background:rgba(251,245,232,.65)}
+.daystamp b{font:600 3.2rem/1 var(--hand);color:var(--olive-d)}
+.daystamp span{font:italic 500 1.08rem/1.25 var(--serif);text-align:left;color:var(--brown)}
+.film{position:relative;z-index:1;margin:0 auto 38px;width:min(94%,760px);padding:20px 12px;background:#3b2f24;transform:rotate(-1deg);display:flex;gap:8px;box-shadow:0 10px 22px -8px rgba(40,25,10,.5)}
+.film::before,.film::after{content:"";position:absolute;left:6px;right:6px;height:7px;background:repeating-linear-gradient(90deg,#e9dcc2 0 9px,transparent 9px 19px);opacity:.8}
+.film::before{top:6px}.film::after{bottom:6px}
+.film i{flex:1;min-width:0;aspect-ratio:3/2;background:linear-gradient(135deg,#d8c39a,#b79a6c) center/cover;filter:sepia(.35)}
+.paper{transition:transform .4s ease,box-shadow .4s ease}
+.pm{position:absolute;top:8px;right:10px;width:62px;height:62px;color:#7a4a3a;opacity:.62;transform:rotate(12deg);pointer-events:none}
+.aside{position:absolute;inset:0;pointer-events:none;z-index:4}
+.dc{position:absolute;display:block;--g:42px}
+.dc svg{width:var(--g);height:auto;display:block}
+.dc.gap{top:calc(100% + 16px)}
+.dc.gut{top:34%}
+.memory:nth-child(odd) .dc.gap{right:3%}.memory:nth-child(even) .dc.gap{left:3%}
+.memory:nth-child(odd) .dc.gut{right:-46px}.memory:nth-child(even) .dc.gut{left:-46px}
+.dc.gap~.dc.gap,.dc.gut~.dc.gut{display:none}
+.tk{width:132px;padding:8px 10px;background:#ead5a6;color:#5b4326;text-align:center;border:1.5px dashed rgba(91,67,38,.55);border-radius:4px;transform:rotate(-6deg);box-shadow:0 3px 6px rgba(60,40,20,.25)}
+.tk::before,.tk::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--paper)}
+.tk::before{left:-7px}.tk::after{right:-7px}
+.tk b{display:block;font:600 .95rem var(--serif);letter-spacing:.16em}
+.tk span{font:500 1.15rem var(--hand)}
+.mf{display:flex;gap:4px;width:150px;padding:11px 6px;background:#3b2f24;transform:rotate(5deg);box-shadow:0 3px 8px rgba(40,25,10,.35)}
+.mf i{flex:1;aspect-ratio:3/2;background:linear-gradient(135deg,#d8c39a,#b79a6c);filter:sepia(.35)}
+.scr{max-width:200px;font:500 1.15rem/1.15 var(--hand);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--olive-d);transform:rotate(-3deg);border-bottom:2px wavy rgba(111,116,72,.55);padding-bottom:4px}
+.lf{transform:rotate(-24deg)}.fl{transform:rotate(14deg)}.cf{opacity:.9;transform:rotate(30deg)}
+
+@media (min-width:820px){
+  #our-story{padding-top:90px;padding-bottom:80px}
+  .os-head h2{font-size:3.4rem}.os-head{padding-bottom:30px}.os-head p{font-size:1rem}
+  .desc,.story{font-size:.98rem}.btn{font-size:1.15rem;min-height:40px;padding:4px 14px}
+  .bg{--b:60px}
+  .scrap{max-width:1040px}
+  .memories{gap:96px}
+  .memory{width:58%}
+  .paper{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);column-gap:24px;align-items:center;padding:14px 20px 20px}
+  .memory:nth-child(n) .paper:hover{transform:translateY(-5px)}
+  .date{grid-column:1/-1;font-size:1.45rem;padding-bottom:8px}
+  .photo{aspect-ratio:4/3.5}
+  .title{font-size:1.9rem;margin-top:0}
+  .pm{width:58px;height:58px}
+  .aside{inset:auto;top:0;bottom:0;width:50%;display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;gap:26px 34px}
+  .memory:nth-child(odd) .aside{left:calc(100% + 3%)}
+  .memory:nth-child(even) .aside{right:calc(100% + 3%)}
+  .dc,.memory:nth-child(n) .dc{position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;display:block!important;--g:54px}
+  .tk{width:138px}.mf{width:156px}.scr{max-width:170px;font-size:1.35rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms!important;animation:none!important}
+  .memory{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<section id="our-story" aria-labelledby="os-title">
+  <div class="bg" id="bg" aria-hidden="true"></div>
+  <header class="os-head">
+    <span class="kicker">chapter two</span>
+    <h2 id="os-title">Our Story</h2>
+    <div class="sub">The Memory Archive</div>
+    <p>It began on April 4, 2026. Everything after that is pinned here, one memory at a time.</p>
+    <div id="daystamp"></div>
+  </header>
+  <div class="film" id="film" aria-hidden="true"></div>
+
+  <div class="scrap" id="scrap">
+    <svg class="thread" id="thread" aria-hidden="true"></svg>
+    <div class="memories" id="memories"></div>
+    <div class="ending" id="ending">
+      <div class="seal" id="tie" aria-hidden="true">us</div>
+      <p id="endLine"></p>
+      <a class="next" id="nextBtn" href="#our-little-world"></a>
+    </div>
+  </div>
+
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="x" id="viewerClose" aria-label="Close photo">×</button>
+    <img id="viewerImg" alt="">
+    <div class="cap" id="viewerCap"></div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const data = window.MEMORIES || [];
+  const cfg = window.STORY_CONFIG || {};
+  const esc = t => String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  // Placeholder polaroid picture, used whenever photo is empty or fails to load
+  function placeholder(m){
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 460"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3d2ae"/><stop offset="1" stop-color="#c9b38a"/></linearGradient></defs><rect width="400" height="460" fill="url(#g)"/><g fill="none" stroke="#8a6f4a" stroke-width="5" opacity=".7"><rect x="130" y="170" width="140" height="100" rx="12"/><circle cx="200" cy="220" r="28"/><path d="M165 170l10-18h50l10 18"/></g><text x="200" y="330" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="26" fill="#6b5236">photo goes here</text></svg>`;
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
+  // ---- build cards ----
+  const list = $("#memories");
+  const SV={
+    leaf:'<svg viewBox="0 0 60 80"><path d="M30 4C52 22 56 52 30 76 4 52 8 22 30 4Z" fill="#7d8350" fill-opacity=".8" stroke="#4f5434" stroke-width="1.5"/><path d="M30 10V78M30 30L18 22M30 42L16 34M30 54L19 47M30 30L42 22M30 42L44 34M30 54L41 47" stroke="#4f5434" stroke-width="1.2" fill="none"/></svg>',
+    flower:'<svg viewBox="0 0 60 60"><g fill="#dcae a4" fill-opacity=".9" stroke="#9a6256" stroke-width="1.2"><ellipse cx="30" cy="14" rx="8" ry="12"/><ellipse cx="30" cy="14" rx="8" ry="12" transform="rotate(72 30 30)"/><ellipse cx="30" cy="14" rx="8" ry="12" transform="rotate(144 30 30)"/><ellipse cx="30" cy="14" rx="8" ry="12" transform="rotate(216 30 30)"/><ellipse cx="30" cy="14" rx="8" ry="12" transform="rotate(288 30 30)"/></g><circle cx="30" cy="30" r="6" fill="#e0b84a" stroke="#9a7420"/></svg>'.replace("#dcae a4","#dcaea4"),
+    stars:'<svg viewBox="0 0 60 40" fill="#b08a55"><path d="M14 2l2 9 9 2-9 2-2 9-2-9-9-2 9-2z"/><path d="M42 14l1.5 6 6 1.5-6 1.5-1.5 6-1.5-6-6-1.5 6-1.5z" opacity=".8"/><path d="M30 30l1 4 4 1-4 1-1 4-1-4-4-1 4-1z" opacity=".7"/></svg>',
+    doodle:'<svg viewBox="0 0 100 50" fill="none" stroke="#8a5f3c" stroke-width="2.4" stroke-linecap="round"><path d="M4 38C20 4 38 62 58 26S86 8 94 26"/><path d="M84 14l10 12-14 3"/></svg>',
+    coffee:'<svg viewBox="0 0 80 80" fill="none" stroke="#8a5f3c"><circle cx="40" cy="40" r="32" stroke-opacity=".28" stroke-width="5"/><circle cx="40" cy="40" r="27" stroke-opacity=".14" stroke-width="2"/></svg>'
+  };
+  const AUTO=[["ticket","leaf","flower"],["scribble","doodle","coffee"],["film","stars","leaf"],["ticket","flower","doodle"],["scribble","leaf","stars"],["film","coffee","flower"],["ticket","stars","leaf"],["scribble","doodle","flower"]];
+  const pad2=n=>String(n).padStart(2,"0");
+  const DC={
+    ticket:(m,i)=>`<div class="dc gap tk"><b>ADMIT ONE</b><span>memory no. ${pad2(i+1)}</span></div>`,
+    film:()=>`<div class="dc gap mf"><i></i><i></i><i></i></div>`,
+    scribble:m=>m.margin?`<div class="dc gap scr">${esc(m.margin)}</div>`:"",
+    leaf:()=>`<div class="dc gut lf">${SV.leaf}</div>`,
+    flower:()=>`<div class="dc gut fl">${SV.flower}</div>`,
+    stars:()=>`<div class="dc gut">${SV.stars}</div>`,
+    doodle:()=>`<div class="dc gut">${SV.doodle}</div>`,
+    coffee:()=>`<div class="dc gut cf">${SV.coffee}</div>`
+  };
+  list.innerHTML = data.map((m,i)=>{
+    const src = m.photo || placeholder(m);
+    const chat = (m.chat&&m.chat.length) ? `<div class="chat">${m.chat.map(c=>`<div class="bub ${/^me$/i.test(c.who)?'me':''}"><b>${esc(c.who)}</b>${esc(c.text)}</div>`).join("")}</div>` : "";
+    const shots = (m.shots&&m.shots.length) ? `<div class="shots">${m.shots.map((u,k)=>`<button class="shot" data-shot="${i}" data-k="${k}" aria-label="Open chat screenshot ${k+1}"><img src="${esc(u)}" alt="Chat screenshot ${k+1}" loading="lazy"></button>`).join("")}</div>` : "";
+    const note = m.note ? `<button class="btn" data-note="${i}" aria-expanded="false">peek at a note</button>` : "";
+    const deco = (m.decor||AUTO[i%AUTO.length]).map(k=>DC[k]?DC[k](m,i):"").join("");
+    return `
+    <article class="memory" data-i="${i}">
+      <div class="pin"></div>
+      ${i%2===1 ? '<div class="clip" aria-hidden="true"></div>' : '<div class="tape" aria-hidden="true"></div>'}
+      <div class="aside" aria-hidden="true">${deco}</div>
+      <div class="paper">
+        <div class="pm" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor"><circle cx="32" cy="32" r="29" stroke-width="2"/><circle cx="32" cy="32" r="23" stroke-width="1" stroke-dasharray="2 3"/><text x="32" y="30" text-anchor="middle" font-size="9" font-weight="600" letter-spacing="1.5" font-family="Cormorant Garamond,serif" fill="currentColor" stroke="none">MEMORY</text><text x="32" y="46" text-anchor="middle" font-size="16" font-family="Caveat,cursive" fill="currentColor" stroke="none">No.${i+1}</text></svg></div>
+        <div class="date">${esc(m.date)}</div>
+        <button class="photo" data-photo="${i}" aria-label="Open photo: ${esc(m.title)}">
+          <img src="${src}" alt="${esc(m.alt||m.title)}" loading="lazy" data-ph="${i}" style="object-position:${esc(m.pos||"50% 50%")}">
+          <span class="zoom">tap to enlarge</span>
+        </button>
+        <div class="txt">
+          <h3 class="title">${esc(m.title)}</h3>
+          <p class="desc">${esc(m.description)}</p>
+          <div class="row">
+            <button class="btn" data-story="${i}" aria-expanded="false">read the story</button>
+            ${note}
+          </div>
+          <div class="more" id="more-${i}"><div><div class="story">${esc(m.story)}${chat}${shots}</div></div></div>
+          ${m.note ? `<div class="sticky" id="note-${i}" role="note">${esc(m.note)}</div>` : ""}
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+
+  // ---- extras: days counter, film strip, scattered doodles ----
+  const [yy,mm,dd]=(cfg.metOn||"2026-04-04").split("-").map(Number), now=new Date();
+  const days=Math.floor((new Date(now.getFullYear(),now.getMonth(),now.getDate())-new Date(yy,mm-1,dd))/864e5);
+  if(days>=0) $("#daystamp").innerHTML=`<div class="daystamp"><b>${days}</b><span>days since<br>we met</span></div>`;
+  $("#film").innerHTML=[0,1,2,3,4].map(k=>{const u=(cfg.strip||[])[k];return `<i${u?` style="background-image:url('${esc(u)}')"`:""}></i>`}).join("");
+  $("#bg").innerHTML=[["stars",6,7,-8],["flower",88,13,20],["leaf",5,30,-28],["doodle",86,42,-10],["flower",6,57,-14],["stars",88,70,10],["leaf",90,86,140],["doodle",6,90,8]].map(([k,x,y,r])=>`<span style="position:absolute;left:${x}%;top:${y}%;transform:rotate(${r}deg)">${SV[k]}</span>`).join("");
+  document.querySelectorAll("#bg svg").forEach(v=>{v.style.cssText="width:var(--b);height:auto;opacity:.38"});
+
+  list.querySelectorAll("img[data-ph]").forEach(img=>{
+    img.addEventListener("error",()=>{ img.onerror=null; img.src=placeholder(data[img.dataset.ph]); }, {once:true});
+  });
+
+  // ---- ending ----
+  $("#endLine").textContent = cfg.endingLine || "";
+  const next = $("#nextBtn");
+  next.textContent = cfg.nextLabel || "";
+  next.href = cfg.nextHref || "#";
+  next.addEventListener("click",()=>document.dispatchEvent(new CustomEvent("story:next")));
+
+  // ---- interactions ----
+  list.addEventListener("click",e=>{
+    const sh = e.target.closest("[data-shot]"); if(sh){ const mm=data[+sh.dataset.shot]; openViewer(+sh.dataset.shot, mm.shots[+sh.dataset.k], "Chat "+(+sh.dataset.k+1)+" — "+mm.title); return; }
+    const s = e.target.closest("[data-story]"), n = e.target.closest("[data-note]"), p = e.target.closest("[data-photo]");
+    if(s){ const i=s.dataset.story, o=$("#more-"+i).classList.toggle("open"); s.setAttribute("aria-expanded",o); s.textContent=o?"close the story":"read the story"; }
+    if(n){ const i=n.dataset.note, o=$("#note-"+i).classList.toggle("open"); n.setAttribute("aria-expanded",o); n.textContent=o?"tuck the note away":"peek at a note"; }
+    if(p) openViewer(+p.dataset.photo);
+  });
+
+  const viewer=$("#viewer"), vImg=$("#viewerImg"), vCap=$("#viewerCap");
+  let lastFocus=null;
+  function openViewer(i,src,cap){
+    const m=data[i]; lastFocus=document.activeElement;
+    vImg.src = src || m.photo || placeholder(m); vImg.alt = m.alt||m.title;
+    vCap.textContent = cap || (m.title + " — " + m.date);
+    viewer.classList.add("open"); document.documentElement.style.overflow="hidden"; $("#viewerClose").focus();
+  }
+  function closeViewer(){ viewer.classList.remove("open"); document.documentElement.style.overflow=""; lastFocus&&lastFocus.focus(); }
+  $("#viewerClose").onclick=closeViewer;
+  viewer.addEventListener("click",e=>{ if(e.target===viewer) closeViewer(); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&viewer.classList.contains("open")) closeViewer(); });
+
+  // ---- scroll reveal ----
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es=>es.forEach(en=>{
+    if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+  }),{threshold:.12}) : null;
+  list.querySelectorAll(".memory").forEach(el=> io ? io.observe(el) : el.classList.add("in"));
+
+  // ---- the connecting thread ----
+  const scrap=$("#scrap"), svg=$("#thread");
+  function drawThread(){
+    const W=scrap.offsetWidth, H=scrap.offsetHeight, pts=[];
+    const cards=list.querySelectorAll(".memory");
+    if(!cards.length) return;
+    const ox=list.offsetLeft, oy=list.offsetTop;
+    cards.forEach(c=>pts.push([ox+c.offsetLeft+c.offsetWidth/2, oy+c.offsetTop]));
+    pts.unshift([pts[0][0], 0]);                           // thread starts at the top
+    const end=$("#ending"), t=$("#tie");
+    pts.push([end.offsetLeft+t.offsetLeft+t.offsetWidth/2, end.offsetTop+t.offsetTop+t.offsetHeight/2]);   // tied to the seal
+
+    const sway=Math.min(W*.2,170);
+    let d=`M${pts[0][0]} ${pts[0][1]}`, knots="";
+    for(let i=1;i<pts.length;i++){
+      const [x1,y1]=pts[i-1], [x2,y2]=pts[i], dy=y2-y1, s=(i%2?1:-1)*sway;
+      d+=` C${x1+s} ${y1+dy*.4} ${x2-s} ${y2-dy*.4} ${x2} ${y2}`;
+      if(i>1 && i<pts.length-1){ // small knot in the gap between two cards
+        const mx=(x1+x2)/2, my=(y1+y2)/2; knots+=`<circle class="knot" cx="${mx}" cy="${my}" r="4.5"/>`;
+      }
+    }
+    svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+    svg.innerHTML=`<path class="shadow" d="${d}"/><path class="line" d="${d}"/><path class="fiber" d="${d}"/>${knots}`;
+  }
+  let raf; const redraw=()=>{ cancelAnimationFrame(raf); raf=requestAnimationFrame(drawThread); };
+  if("ResizeObserver" in window) new ResizeObserver(redraw).observe(scrap);
+  window.addEventListener("resize",redraw);
+  window.addEventListener("load",redraw);
+  document.fonts && document.fonts.ready.then(redraw);
+  list.querySelectorAll("img").forEach(i=>i.addEventListener("load",redraw));
+  redraw();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, Ammu</title>
+
+<script>
+window.AMMU_FILES = {
+  welcome:'index.html',
+  timeline:'timeline.html',
+  butterfly:'butterfly.html',
+  fantasy:'fantasy_world.html',
+  voice:'voice.html',
+  wall:'gallery.html',
+  finale:'finale.html'
+};
+
+window.AMMU_EMB = window.parent !== window;
+
+window.ammuNav = function(k) {
+  if (window.AMMU_EMB) {
+    parent.postMessage({ammu:'go',to:k},'*');
+  } else {
+    location.href = AMMU_FILES[k];
+  }
+};
+
+window.ammuDuck = function(on) {
+  if (window.AMMU_EMB) {
+    parent.postMessage({ammu:'duck',on:!!on},'*');
+  }
+};
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --night:#02040f;
+  --ink:#fff1f4;
+  --soft:#f3b9cb;
+  --rose:#ff6f9c;
+  --gold:#ffd9a0;
+
+  --serif:"Cormorant Garamond",Georgia,serif;
+  --script:"Dancing Script",cursive;
+  --sans:"Nunito",system-ui,sans-serif;
+
+  box-sizing:border-box;
+  color-scheme:dark;
+}
+
+*,*::before,*::after {
+  box-sizing:inherit;
+}
+
+html,body {
+  margin:0;
+  min-height:100%;
+  background:var(--night);
+}
+
+body {
+  font-family:var(--sans);
+  color:var(--ink);
+  -webkit-font-smoothing:antialiased;
+  -webkit-tap-highlight-color:transparent;
+  overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+.bg {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  background:linear-gradient(
+    #02040f 0,
+    #0a0d2e 30%,
+    #2a1346 58%,
+    #5b2446 80%,
+    #7a2f52 100%
+  );
+}
+
+#stars {
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+
+.star {
+  position:absolute;
+  border-radius:50%;
+  background:white;
+  opacity:var(--o);
+  animation:tw var(--d) ease-in-out infinite alternate;
+}
+
+@keyframes tw {
+  to { opacity:calc(var(--o)*.2); }
+}
+
+/* SEA */
+
+.sea {
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  height:22vh;
+  z-index:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.sea svg {
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:200%;
+  height:100%;
+  animation:slide var(--sp) linear infinite;
+}
+
+.sea svg.b {
+  animation-direction:reverse;
+}
+
+@keyframes slide {
+  to { transform:translateX(-50%); }
+}
+
+/* FLOATING HEARTS */
+
+#hearts {
+  position:fixed;
+  inset:0;
+  z-index:1;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+#hearts i {
+  position:absolute;
+  bottom:-40px;
+  font-style:normal;
+  color:var(--rose);
+  opacity:0;
+  animation:rise var(--t) linear infinite;
+  animation-delay:var(--w);
+}
+
+@keyframes rise {
+  0% {
+    opacity:0;
+    transform:translateY(0) scale(.7);
+  }
+  12% { opacity:.75; }
+  100% {
+    opacity:0;
+    transform:translateY(-112vh) translateX(var(--x)) scale(1.1);
+  }
+}
+
+/* MAIN LAYOUT */
+
+main {
+  position:relative;
+  z-index:2;
+  min-height:100svh;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:clamp(16px,3vh,25px);
+
+  padding:
+    calc(30px + env(safe-area-inset-top,0px))
+    18px
+    calc(30px + env(safe-area-inset-bottom,0px));
+}
+
+.eyebrow {
+  margin:0;
+  font-size:.78rem;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  color:var(--soft);
+  opacity:.9;
+}
+
+/* SCRATCH CARD */
+
+.card {
+  position:relative;
+
+  width:min(92vw,460px);
+  height:clamp(440px,68svh,560px);
+
+  flex-shrink:0;
+  border-radius:28px;
+  overflow:hidden;
+
+  background:radial-gradient(
+    ellipse at 50% 28%,
+    #6b2a52 0%,
+    #2f1247 52%,
+    #10061d 100%
+  );
+
+  border:1px solid rgba(255,217,160,.45);
+
+  box-shadow:
+    0 30px 90px rgba(0,0,0,.55),
+    0 0 60px rgba(255,111,156,.22);
+}
+
+/* MESSAGE INSIDE CARD */
+
+.msg {
+  position:absolute;
+  inset:0;
+
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  text-align:center;
+
+  padding:24px 18px;
+  gap:clamp(9px,1.8vh,14px);
+}
+
+.msg .wish {
+  margin:0 0 5px;
+
+  font:
+    italic 600 clamp(1.9rem,7vw,2.45rem)/1.15
+    var(--serif);
+
+  color:var(--gold);
+  letter-spacing:.01em;
+}
+
+.msg .jaan {
+  margin:0 0 12px;
+
+  font:
+    700 clamp(2.35rem,9vw,3.25rem)/1.1
+    var(--script);
+
+  color:#fff;
+
+  text-shadow:0 0 24px rgba(255,111,156,.7);
+}
+
+.msg p.n {
+  margin:0;
+
+  font:
+    600 clamp(1.45rem,6vw,1.95rem)/1.2
+    var(--script);
+
+  color:var(--soft);
+}
+
+.msg p.n:last-child {
+  letter-spacing:.06em;
+}
+
+/* HEART */
+
+.msg .heart {
+  color:var(--rose);
+  display:inline-block;
+  animation:beat 1.1s ease-in-out infinite;
+}
+
+@keyframes beat {
+  0%,100% { transform:scale(1); }
+  15% { transform:scale(1.28); }
+  30% { transform:scale(1); }
+  45% { transform:scale(1.18); }
+}
+
+/* SCRATCH CANVAS */
+
+#scratch {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor:crosshair;
+  transition:opacity 1.1s ease;
+}
+
+#scratch.gone {
+  opacity:0;
+  pointer-events:none;
+}
+
+.hint {
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:16px;
+
+  text-align:center;
+  font-size:.82rem;
+  letter-spacing:.14em;
+
+  color:#fff;
+  opacity:.9;
+
+  pointer-events:none;
+  transition:opacity .6s;
+  text-shadow:0 1px 8px rgba(0,0,0,.45);
+}
+
+.hint.off {
+  opacity:0;
+}
+
+/* LOVE REVEAL */
+
+.love {
+  min-height:3.2rem;
+  margin:0;
+
+  text-align:center;
+
+  font:
+    700 clamp(2rem,9vw,3rem)/1.1
+    var(--script);
+
+  color:#fff;
+
+  text-shadow:
+    0 0 28px rgba(255,111,156,.85),
+    0 0 60px rgba(255,111,156,.45);
+
+  opacity:0;
+  transform:translateY(8px) scale(.96);
+  transition:opacity .8s,transform .8s;
+}
+
+.love.on {
+  opacity:1;
+  transform:none;
+}
+
+.love .h {
+  color:var(--rose);
+  display:inline-block;
+  animation:beat 1.1s ease-in-out infinite;
+}
+
+.caret {
+  display:inline-block;
+  width:2px;
+  height:.9em;
+  margin-left:3px;
+  background:white;
+  vertical-align:-.08em;
+  animation:blink .8s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity:0; }
+}
+
+/* REVISIT NAVIGATION */
+
+.revisit {
+  margin-top:auto;
+  width:min(94vw,560px);
+  text-align:center;
+  padding-top:8px;
+}
+
+.revisit h2 {
+  margin:0 0 12px;
+
+  font:
+    italic 500 1.05rem
+    var(--serif);
+
+  letter-spacing:.08em;
+  color:var(--soft);
+}
+
+.anchors {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:9px;
+}
+
+.anchors a {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+
+  padding:9px 16px;
+  border-radius:999px;
+
+  text-decoration:none;
+  color:var(--ink);
+
+  font:600 .82rem var(--sans);
+  letter-spacing:.05em;
+
+  background:rgba(32,10,40,.62);
+  border:1px solid rgba(255,217,160,.38);
+
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+
+  transition:
+    transform .25s,
+    border-color .25s,
+    box-shadow .25s,
+    background .25s;
+
+  touch-action:manipulation;
+}
+
+.anchors a:hover,
+.anchors a:focus-visible {
+  transform:translateY(-2px);
+  border-color:var(--rose);
+  box-shadow:0 8px 26px rgba(255,111,156,.3);
+  background:rgba(70,20,70,.7);
+  outline:none;
+}
+
+.anchors a b {
+  font-weight:400;
+  color:var(--rose);
+}
+
+.fin {
+  margin:14px 0 0;
+
+  font:.74rem var(--sans);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+
+  color:var(--soft);
+  opacity:.6;
+}
+
+/* MOBILE */
+
+@media(max-width:480px) {
+  main {
+    padding-left:14px;
+    padding-right:14px;
+    gap:18px;
+  }
+
+  .card {
+    width:92vw;
+    height:490px;
+    border-radius:25px;
+  }
+
+  .msg {
+    padding:22px 12px;
+    gap:10px;
+  }
+
+  .msg .wish {
+    font-size:1.9rem;
+  }
+
+  .msg .jaan {
+    font-size:2.5rem;
+    margin-bottom:12px;
+  }
+
+  .msg p.n {
+    font-size:1.55rem;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media(max-height:650px) {
+  .card {
+    height:440px;
+  }
+
+  main {
+    gap:14px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media(prefers-reduced-motion:reduce) {
+  .star,
+  .sea svg,
+  #hearts i,
+  .heart,
+  .h,
+  .caret {
+    animation:none;
+  }
+
+  #hearts {
+    display:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div id="stars"></div>
+<div id="hearts"></div>
+
+<!-- SEA ANIMATION -->
+
+<div class="sea" aria-hidden="true">
+
+  <svg class="b" style="--sp:46s;opacity:.55"
+       viewBox="0 0 2400 100" preserveAspectRatio="none">
+    <path d="M0 50Q150 20 300 50T600 50T900 50T1200 50T1500 50T1800 50T2100 50T2400 50V100H0Z"
+          fill="#3d1438"/>
+  </svg>
+
+  <svg style="--sp:30s;opacity:.8"
+       viewBox="0 0 2400 100" preserveAspectRatio="none">
+    <path d="M0 62Q100 36 200 62T400 62T600 62T800 62T1000 62T1200 62T1400 62T1600 62T1800 62T2000 62T2200 62T2400 62V100H0Z"
+          fill="#240b2a"/>
+  </svg>
+
+  <svg class="b" style="--sp:20s"
+       viewBox="0 0 2400 100" preserveAspectRatio="none">
+    <path d="M0 76Q75 56 150 76T300 76T450 76T600 76T750 76T900 76T1050 76T1200 76T1350 76T1500 76T1650 76T1800 76T1950 76T2100 76T2250 76T2400 76V100H0Z"
+          fill="#12051a"/>
+  </svg>
+
+</div>
+
+<main>
+
+  <p class="eyebrow">one last thing</p>
+
+  <!-- SCRATCH CARD -->
+
+  <div class="card" id="card">
+
+    <div class="msg" id="msg">
+
+      <p class="wish">Happy Birthday</p>
+
+      <p class="jaan">Meri Jaan…</p>
+
+      <p class="n">meri rakhsu…</p>
+      <p class="n">meri ammu…</p>
+      <p class="n">meri darling…</p>
+      <p class="n">meri chinnu…</p>
+      <p class="n">meri baby…</p>
+
+      <p class="n">
+        meri<span class="heart">♥</span>……………
+      </p>
+
+    </div>
+
+    <canvas id="scratch"
+      aria-label="Scratch to reveal your birthday wish">
+    </canvas>
+
+    <div class="hint" id="hint">
+      scratch with your finger ♡
+    </div>
+
+  </div>
+
+  <!-- LOVE REVEAL -->
+
+  <p class="love" id="love" aria-live="polite"></p>
+
+  <!-- REVISIT LINKS -->
+
+  <nav class="revisit" aria-label="Revisit any page">
+
+    <h2>Revisit our little world</h2>
+
+    <div class="anchors" id="anchors">
+
+      <a href="index.html" data-k="welcome">
+        <b>✦</b> The Beginning
+      </a>
+
+      <a href="timeline.html" data-k="timeline">
+        <b>♡</b> Our Story
+      </a>
+
+      <a href="butterfly.html" data-k="butterfly">
+        <b>🦋</b> Butterflies
+      </a>
+
+      <a href="fantasy_world.html" data-k="fantasy">
+        <b>✧</b> Fantasy World
+      </a>
+
+      <a href="voice.html" data-k="voice">
+        <b>♪</b> Voice Note
+      </a>
+
+      <a href="gallery.html" data-k="wall">
+        <b>❀</b> Photo Wall
+      </a>
+
+    </div>
+
+    <p class="fin">happy birthday, ammu</p>
+
+  </nav>
+
+</main>
+
+<script>
+(() => {
+
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const rnd = (a,b) => a + Math.random() * (b-a);
+
+  /* STARS */
+
+  for(let i=0;i<70;i++) {
+
+    const s=document.createElement("div");
+    s.className="star";
+
+    s.style.cssText=`
+      left:${rnd(0,100)}%;
+      top:${rnd(0,60)}%;
+      width:${rnd(1,2.6)}px;
+      height:${rnd(1,2.6)}px;
+      --o:${rnd(.35,1)};
+      --d:${rnd(1.8,4.5)}s;
+      animation-delay:${-rnd(0,4)}s
+    `;
+
+    $("stars").appendChild(s);
+  }
+
+  /* FLOATING HEARTS */
+
+  for(let i=0;i<12;i++) {
+
+    const h=document.createElement("i");
+    h.textContent="♥";
+
+    h.style.cssText=`
+      left:${rnd(0,100)}%;
+      font-size:${rnd(10,24)}px;
+      --t:${rnd(9,17)}s;
+      --w:${-rnd(0,15)}s;
+      --x:${rnd(-50,50)}px
+    `;
+
+    $("hearts").appendChild(h);
+  }
+
+  /* HEART BURST */
+
+  function burst(x,y,n,spread=1) {
+
+    if(reduce) return;
+
+    const glyphs=["♥","♡","✦","💗","💖"];
+
+    for(let i=0;i<n;i++) {
+
+      const e=document.createElement("span");
+
+      e.textContent=glyphs[
+        Math.floor(Math.random()*glyphs.length)
+      ];
+
+      e.style.cssText=`
+        position:fixed;
+        left:${x}px;
+        top:${y}px;
+        z-index:50;
+        pointer-events:none;
+        font-size:${rnd(12,28)}px;
+        color:${Math.random()<.5?"#ff6f9c":"#ffd9a0"};
+      `;
+
+      document.body.appendChild(e);
+
+      const a=rnd(0,Math.PI*2);
+      const d=rnd(60,220)*spread;
+
+      e.animate([
+        {
+          transform:"translate(-50%,-50%) scale(.4)",
+          opacity:1
+        },
+        {
+          transform:`translate(
+            calc(-50% + ${Math.cos(a)*d}px),
+            calc(-50% + ${Math.sin(a)*d-60}px)
+          ) scale(1.1)`,
+          opacity:0
+        }
+      ],{
+        duration:rnd(1000,1800),
+        easing:"cubic-bezier(.2,.7,.3,1)"
+      }).onfinish=()=>e.remove();
+
+    }
+  }
+
+  /* SCRATCH CARD */
+
+  const card=$("card");
+  const cv=$("scratch");
+  const g=cv.getContext("2d");
+
+  const GX=36;
+  const GY=48;
+  const cells=new Uint8Array(GX*GY);
+
+  let W=0,H=0,DPR=1;
+  let marked=0;
+  let revealed=false;
+  let touched=false;
+  let lx=null,ly=null;
+
+  const BRUSH=()=>Math.max(22,Math.min(W,H)*.075);
+
+  /* PAINT COVER */
+
+  function paintCover() {
+
+    DPR=Math.min(devicePixelRatio||1,2.5);
+
+    W=card.clientWidth;
+    H=card.clientHeight;
+
+    cv.width=Math.round(W*DPR);
+    cv.height=Math.round(H*DPR);
+
+    g.setTransform(DPR,0,0,DPR,0,0);
+
+    g.globalCompositeOperation="source-over";
+
+    const gr=g.createLinearGradient(0,0,W,H);
+
+    gr.addColorStop(0,"#e9b5a3");
+    gr.addColorStop(.28,"#f7d9c6");
+    gr.addColorStop(.5,"#d79aa6");
+    gr.addColorStop(.74,"#f2cdb8");
+    gr.addColorStop(1,"#c98593");
+
+    g.fillStyle=gr;
+    g.fillRect(0,0,W,H);
+
+    /* HEARTS AND GLITTER */
+
+    for(let i=0;i<230;i++) {
+
+      g.globalAlpha=rnd(.12,.4);
+      g.fillStyle=Math.random()<.5?"#fff":"#a8506b";
+
+      g.font=`${rnd(8,17)}px serif`;
+
+      g.fillText(
+        Math.random()<.65?"♥":"✦",
+        rnd(0,W),
+        rnd(10,H)
+      );
+
+    }
+
+    g.globalAlpha=1;
+
+    g.textAlign="center";
+    g.fillStyle="rgba(110,30,60,.85)";
+
+    g.font=`italic 600 ${Math.round(Math.min(W*.1,40))}px "Dancing Script",cursive`;
+
+    g.fillText(
+      "a little something",
+      W/2,
+      H*.44
+    );
+
+    g.font=`700 ${Math.round(Math.min(W*.13,52))}px "Dancing Script",cursive`;
+
+    g.fillText(
+      "scratch me ♡",
+      W/2,
+      H*.44+Math.min(W*.15,60)
+    );
+
+    g.globalCompositeOperation="destination-out";
+
+    cells.fill(0);
+    marked=0;
+
+  }
+
+  /* MARK SCRATCHED CELLS */
+
+  function markCells(x,y,r) {
+
+    const cw=W/GX;
+    const ch=H/GY;
+
+    const x0=Math.max(0,Math.floor((x-r)/cw));
+    const x1=Math.min(GX-1,Math.floor((x+r)/cw));
+
+    const y0=Math.max(0,Math.floor((y-r)/ch));
+    const y1=Math.min(GY-1,Math.floor((y+r)/ch));
+
+    for(let j=y0;j<=y1;j++) {
+
+      for(let i=x0;i<=x1;i++) {
+
+        const k=j*GX+i;
+
+        if(cells[k]) continue;
+
+        const dx=(i+.5)*cw-x;
+        const dy=(j+.5)*ch-y;
+
+        if(dx*dx+dy*dy<=r*r) {
+          cells[k]=1;
+          marked++;
+        }
+
+      }
+
+    }
+
+  }
+
+  /* SCRATCH MOVEMENT */
+
+  function scratchTo(x,y) {
+
+    const r=BRUSH();
+
+    g.lineCap="round";
+    g.lineJoin="round";
+    g.lineWidth=r*2;
+
+    g.beginPath();
+
+    if(lx===null) {
+      g.moveTo(x,y);
+      g.lineTo(x+.01,y);
+    } else {
+      g.moveTo(lx,ly);
+      g.lineTo(x,y);
+    }
+
+    g.stroke();
+
+    if(lx!==null) {
+
+      const d=Math.hypot(x-lx,y-ly);
+      const steps=Math.max(1,Math.ceil(d/(r*.6)));
+
+      for(let s=1;s<=steps;s++) {
+
+        markCells(
+          lx+(x-lx)*s/steps,
+          ly+(y-ly)*s/steps,
+          r
+        );
+
+      }
+
+    } else {
+      markCells(x,y,r);
+    }
+
+    lx=x;
+    ly=y;
+
+    if(!touched) {
+      touched=true;
+      $("hint").classList.add("off");
+    }
+
+    if(!revealed && marked/cells.length>.52) {
+      reveal();
+    }
+
+  }
+
+  let down=false;
+  let tick=0;
+
+  const pos=e=>{
+    const b=cv.getBoundingClientRect();
+    return [e.clientX-b.left,e.clientY-b.top];
+  };
+
+  cv.addEventListener("pointerdown",e=>{
+
+    if(revealed) return;
+
+    down=true;
+    cv.setPointerCapture(e.pointerId);
+
+    lx=ly=null;
+
+    const [x,y]=pos(e);
+    scratchTo(x,y);
+
+  });
+
+  cv.addEventListener("pointermove",e=>{
+
+    if(!down||revealed) return;
+
+    const [x,y]=pos(e);
+
+    scratchTo(x,y);
+
+    if(++tick%6===0) {
+      burst(e.clientX,e.clientY,1,.5);
+    }
+
+  });
+
+  const up=()=>{
+    down=false;
+    lx=ly=null;
+  };
+
+  cv.addEventListener("pointerup",up);
+  cv.addEventListener("pointercancel",up);
+  cv.addEventListener("pointerleave",up);
+
+  /* BIG REVEAL */
+
+  function reveal() {
+
+    revealed=true;
+
+    cv.classList.add("gone");
+
+    const b=card.getBoundingClientRect();
+
+    burst(
+      b.left+b.width/2,
+      b.top+b.height/2,
+      46,
+      1.5
+    );
+
+    setTimeout(()=>{
+      burst(
+        b.left+b.width*.25,
+        b.top+b.height*.5,
+        22,
+        1.1
+      );
+    },350);
+
+    setTimeout(()=>{
+      burst(
+        b.left+b.width*.75,
+        b.top+b.height*.5,
+        22,
+        1.1
+      );
+    },650);
+
+    typeLove("love youuuu Baby");
+
+    document.querySelector(".revisit").scrollIntoView({
+      behavior:reduce?"auto":"smooth",
+      block:"end"
+    });
+
+  }
+
+  /* TYPING ANIMATION */
+
+  function typeLove(text) {
+
+    const el=$("love");
+
+    el.classList.add("on");
+    el.textContent="";
+
+    const t=document.createElement("span");
+    const car=document.createElement("span");
+    const h=document.createElement("span");
+
+    car.className="caret";
+    h.className="h";
+    h.textContent=" ♥";
+
+    el.append(t,car);
+
+    let i=0;
+
+    const step=()=>{
+
+      t.textContent=text.slice(0,++i);
+
+      if(i<text.length) {
+
+        setTimeout(step,reduce?0:rnd(70,130));
+
+      } else {
+
+        car.remove();
+        el.append(h);
+
+        const r=el.getBoundingClientRect();
+
+        burst(
+          r.left+r.width/2,
+          r.top+r.height/2,
+          28,
+          1.3
+        );
+
+        setInterval(()=>{
+
+          const q=el.getBoundingClientRect();
+
+          burst(
+            q.left+rnd(0,q.width),
+            q.top+q.height/2,
+            3,
+            .9
+          );
+
+        },2600);
+
+      }
+
+    };
+
+    step();
+
+  }
+
+  /* NAVIGATION */
+
+  $("anchors").addEventListener("click",e=>{
+
+    const a=e.target.closest("a[data-k]");
+
+    if(!a) return;
+
+    e.preventDefault();
+
+    ammuNav(a.dataset.k);
+
+  });
+
+  /* INITIALIZE */
+
+  const init=()=>paintCover();
+
+  if(document.fonts&&document.fonts.ready) {
+    document.fonts.ready.then(init);
+  } else {
+    init();
+  }
+
+  let rt;
+
+  addEventListener("resize",()=>{
+
+    if(revealed) return;
+
+    clearTimeout(rt);
+
+    rt=setTimeout(()=>{
+
+      if(!touched) init();
+
+    },200);
+
+  });
+
+})();
+</script>
+
+</body>
+</html>

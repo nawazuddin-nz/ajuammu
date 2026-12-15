@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little Surprise</title>
+<meta name="claude:search" content="A night beach welcome screen for a birthday surprise. Words appear in a starry sky above an angled, bioluminescent sea with travelling patches of blue light, a distant lighthouse and sailboat, and palm silhouettes. A shooting star falls onto the shore and becomes the button; a moon rises as the next button.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#02040f; --ink:#eaf6ff; --soft:#8fb4d9; --glow:#a8f0ff; --cyan:80,230,255;
+  --serif:"Fraunces","Iowan Old Style",Georgia,serif;
+  --sans:"Nunito","Avenir Next",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --t:1; --step:.09s; --hz:56%;
+  box-sizing:border-box; color-scheme:dark;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--night:#02040f;--ink:#eaf6ff}}
+:root[data-theme="dark"]{--night:#02040f;--ink:#eaf6ff}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0;background:var(--night);overflow:hidden;overscroll-behavior:none}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--night);z-index:20}
+
+.welcome{position:relative;height:100%;width:100%;overflow:hidden;background:var(--night)}
+.welcome>*,.tilt,.wave,.surge,.tide,.plank,.star,.ripple,.spark{position:absolute}
+#stars,#ripples{inset:0;pointer-events:none}
+
+/* ---- sky ---- */
+.sky{inset:0;background:linear-gradient(#02040f 0,#050d28 28%,#0a1f4d 46%,#123e6e 53%,#1d7391 var(--hz))}
+.galaxy{inset:-10% -10% 40% -10%;pointer-events:none;background:linear-gradient(112deg,transparent 36%,rgba(110,140,255,.08) 45%,rgba(180,205,255,.14) 50%,rgba(110,140,255,.08) 55%,transparent 64%)}
+.hzglow{left:0;right:0;top:calc(var(--hz) - 3%);height:6%;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(var(--cyan),.32),transparent 72%)}
+.star{border-radius:50%;background:#e8f3ff;opacity:0;animation:tw var(--d) ease-in-out infinite alternate;animation-delay:var(--dl)}
+.star.late{animation:none;transition:opacity 2.6s ease 1.4s}
+.awake .star.late{opacity:var(--o);animation:tw var(--d) ease-in-out infinite alternate}
+@keyframes tw{from{opacity:var(--o)}to{opacity:calc(var(--o)*.2)}}
+.meteor{width:120px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#fff);opacity:0;animation:shoot var(--dur) linear infinite;animation-delay:var(--dl)}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(152deg)}2%{opacity:1}11%{opacity:0;transform:translate(-360px,190px) rotate(152deg)}100%{opacity:0;transform:translate(-360px,190px) rotate(152deg)}}
+
+/* ---- far away: lighthouse, boat ---- */
+.lh{left:80%;top:calc(var(--hz) - 50px);width:14px;height:50px}
+.lamp{left:calc(80% + 3px);top:calc(var(--hz) - 54px);width:8px;height:8px;border-radius:50%;background:#fff3c0;box-shadow:0 0 14px 6px rgba(255,240,170,.6);animation:blink 3.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.beam{left:calc(80% - 52vw + 7px);top:calc(var(--hz) - 50px - 5vh);width:52vw;height:10vh;transform-origin:100% 50%;pointer-events:none;
+  background:linear-gradient(270deg,rgba(255,245,190,.26),transparent);clip-path:polygon(0 0,100% 44%,100% 56%,0 100%);animation:sweep 10s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.boat{left:14%;top:calc(var(--hz) - 17px);width:24px;height:18px;animation:sail 140s linear infinite alternate}
+@keyframes sail{to{transform:translateX(38vw)}}
+
+/* ---- sea, seen at an angle ---- */
+.sea{left:0;right:0;top:var(--hz);bottom:0;background:linear-gradient(#0f5578 0,#073052 22%,#041a38 58%,#020b1a 100%)}
+.seaclip{left:0;right:0;top:var(--hz);bottom:0;overflow:hidden}
+.tilt{left:-20%;right:-20%;top:0;bottom:-35%;transform:skewY(-9deg);transform-origin:50% 100%}
+.wave{left:0;width:200%;height:20%;animation:slide var(--sp) linear infinite;will-change:transform}
+.wave.rev{animation-direction:reverse}
+.wave svg{display:block;width:100%;height:100%}
+@keyframes slide{to{transform:translate3d(-50%,0,0)}}
+.crest{opacity:.7;transition:opacity 2.4s ease}
+.awake .crest{opacity:1}
+#shore .crest{animation:foam 5s ease-in-out infinite}
+@keyframes foam{50%{opacity:.45}}
+.tide{left:0;right:0;top:49%;height:51%;animation:tide 7s ease-in-out infinite}
+.tide .wave{top:0;height:100%}
+@keyframes tide{50%{transform:translateY(-1.6vh)}}
+.surge{left:0;width:34%;height:6%;border-radius:50%;opacity:0;background:radial-gradient(ellipse,rgba(var(--cyan),.6),rgba(var(--cyan),.15) 50%,transparent 72%);animation:surge var(--sp) linear infinite;animation-delay:var(--dl);will-change:transform}
+@keyframes surge{0%{transform:translateX(-110%);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(420%);opacity:0}}
+.plank{width:var(--s);height:var(--s);border-radius:50%;background:rgba(150,250,255,.95);box-shadow:0 0 10px 2px rgba(var(--cyan),.75);opacity:0;animation:pulse var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+.plank.late{animation:none}
+.awake .plank.late{animation:pulse var(--d) ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes pulse{0%,100%{opacity:0;transform:translate(0,0) scale(.6)}50%{opacity:.95;transform:translate(var(--dx),-6px) scale(1.15)}}
+
+/* ---- foreground: palms, rocks ---- */
+.palm{bottom:0;width:min(36vw,320px);height:min(42vh,440px);pointer-events:none}
+.palm.l{left:-4%}.palm.r{right:-4%;transform:scaleX(-1)}
+.palm svg{display:block;width:100%;height:100%;transform-origin:50% 100%;animation:sway 8s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(2.4deg)}}
+.rocks{right:19%;bottom:0;width:min(26vw,190px);height:9vh;pointer-events:none}
+.rocks svg{display:block;width:100%;height:100%}
+
+.ripple{width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid rgba(150,250,255,.95);
+  box-shadow:0 0 18px rgba(var(--cyan),.85),inset 0 0 14px rgba(var(--cyan),.5);animation:rip 1.7s ease-out forwards}
+@keyframes rip{to{transform:scale(10,4);opacity:0}}
+.spark{width:5px;height:5px;margin:-2px;border-radius:50%;background:#bffbff;box-shadow:0 0 10px 2px rgba(var(--cyan),.9)}
+
+/* ---- layout: text lives only in the sky, the button only on the shore ---- */
+.stage{inset:0;display:grid;grid-template-rows:var(--hz) 1fr;justify-items:center;z-index:5;
+  padding:0 max(26px,env(safe-area-inset-right,0px)) 0 max(26px,env(safe-area-inset-left,0px));transition:opacity .8s var(--ease)}
+.stage[hidden]{display:none}
+.top{align-self:center;width:100%;max-width:46rem;text-align:center;padding:max(28px,env(safe-area-inset-top,0px)) 0 3vh}
+.bottom{align-self:end;padding-bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 12px))}
+.date{font-size:.8rem;letter-spacing:.3em;text-transform:uppercase;color:var(--soft);font-weight:400;margin:0 0 min(2rem,3.4vh)}
+.line{font-family:var(--serif);font-weight:300;margin:0;line-height:1.24;text-wrap:balance}
+.line.one,.line.two{font-size:clamp(1.5rem,min(7.4vw,5.6vh),3.6rem)}
+.line.two{font-style:italic;color:var(--glow);margin-top:min(1.4rem,2.6vh);text-shadow:0 0 26px rgba(var(--cyan),.45)}
+.line.three{font-size:clamp(1.5rem,min(7vw,5.4vh),3.4rem);font-style:italic}
+.w{display:inline-block;white-space:pre}
+.w>span{display:inline-block;opacity:0;transform:translateY(.55em)}
+.on .w>span{animation:rise 1.2s var(--ease) forwards;animation-delay:calc(var(--base,0s)*var(--t) + var(--i)*var(--step))}
+.fade{opacity:0;transform:translateY(10px)}
+.on .fade{animation:rise 1.4s var(--ease) forwards;animation-delay:calc(var(--base,0s)*var(--t))}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---- button 1: the fallen star ---- */
+.starbtn{position:relative;display:flex;flex-direction:column;align-items:center;gap:.7rem;background:none;border:0;color:var(--ink);cursor:pointer;padding:10px 18px;touch-action:manipulation;visibility:hidden}
+.starbtn.show{visibility:visible}
+.starbtn .halo{position:absolute;top:-10px;left:50%;width:160px;height:160px;margin-left:-80px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(190,250,255,.6),rgba(var(--cyan),.14) 45%,transparent 68%);animation:halo 3.2s ease-in-out infinite}
+@keyframes halo{50%{transform:scale(1.25);opacity:.6}}
+.starbtn svg{position:relative;width:68px;height:68px}
+.starbtn.landed svg{animation:pop .9s var(--ease) both,twirl 5s ease-in-out .9s infinite}
+@keyframes pop{from{transform:scale(.1);opacity:0}}
+@keyframes twirl{50%{transform:rotate(14deg) scale(1.08)}}
+.starbtn .lbl{position:relative;font:700 1rem/1.2 var(--sans);letter-spacing:.06em;text-shadow:0 0 14px rgba(var(--cyan),.95),0 0 3px rgba(2,10,30,.8)}
+.starbtn:focus-visible{outline:2px solid var(--glow);outline-offset:4px;border-radius:18px}
+.starbtn.burst svg{animation:burst .5s ease-in forwards}
+.starbtn.burst .lbl,.starbtn.burst .halo{opacity:0;transition:opacity .3s}
+@keyframes burst{to{transform:scale(2.6);opacity:0}}
+#fall{left:0;top:0;width:170px;height:4px;border-radius:4px;display:none;z-index:8;pointer-events:none;transform-origin:100% 50%;
+  background:linear-gradient(90deg,transparent,rgba(190,250,255,.9));will-change:transform}
+#fall::after{content:"";position:absolute;right:-6px;top:-5px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 16px 6px rgba(var(--cyan),.9)}
+
+/* ---- button 2: the rising moon ---- */
+.moonbtn{position:relative;width:118px;height:118px;margin-bottom:6px;border-radius:50%;border:0;cursor:pointer;color:#0b1d3d;font:700 .95rem/1.15 var(--sans);white-space:nowrap;touch-action:manipulation;opacity:0;
+  background:radial-gradient(circle at 70% 62%,rgba(110,140,185,.28) 0 9px,transparent 10px),radial-gradient(circle at 28% 70%,rgba(110,140,185,.24) 0 6px,transparent 7px),radial-gradient(circle at 60% 24%,rgba(110,140,185,.22) 0 5px,transparent 6px),radial-gradient(circle at 34% 30%,#fff,#e8f3ff 45%,#b4d0f0 100%);
+  box-shadow:0 0 38px 8px rgba(190,225,255,.5),0 0 100px 34px rgba(120,190,255,.25)}
+.moonbtn::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px solid rgba(190,225,255,.5);opacity:0;animation:ring 3.2s ease-out infinite}
+.on .moonbtn{animation:moonrise 2.6s var(--ease) 3.4s both}
+@keyframes moonrise{from{transform:translateY(170px);opacity:0}to{transform:none;opacity:1}}
+@keyframes ring{0%{opacity:.7;transform:scale(.94)}100%{opacity:0;transform:scale(1.25)}}
+.moonbtn:active{filter:brightness(1.1)}
+.moonbtn:focus-visible{outline:2px solid var(--glow);outline-offset:6px}
+
+.wash{left:0;top:0;width:100%;display:none;z-index:15;pointer-events:none;will-change:transform}
+.wash svg{display:block;width:100%;height:90px}
+.wash .body{height:calc(100% - 89px);background:linear-gradient(#c9fbff 0,#5fe0e8 14%,#1796b8 46%,#0a4a7a 66%,rgba(10,74,122,0) 100%)}
+.next{inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 1.2s var(--ease);z-index:6;
+  font:italic 1.4rem/1.3 var(--serif);color:var(--soft);padding:24px;text-align:center}
+.next.show{opacity:1}
+@media (min-width:768px){.date{font-size:.85rem}}
+@media (prefers-reduced-motion:reduce){:root{--t:.2;--step:0s}.star,.plank,.wave,.surge,.tide,.palm svg,.meteor,.beam,.boat,.lamp,.halo,.moonbtn::after,#shore .crest{animation:none!important}.star{opacity:var(--o)}.plank{opacity:.6}.w>span{transform:none}.moonbtn{opacity:1;animation:none!important}.starbtn.landed svg{animation:none}}
+
+/* ---- entry: password gate + full screen / sound suggestion ---- */
+.veil{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(ellipse at 50% 38%,rgba(6,16,46,.55),rgba(2,4,15,.92));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);transition:opacity .9s var(--ease)}
+.veil[hidden]{display:none}
+.veil.out{opacity:0;pointer-events:none}
+.gcard{width:min(420px,100%);text-align:center;animation:rise 1.2s var(--ease) both}
+.gstar{width:46px;height:46px;margin:0 auto 1.1rem;filter:drop-shadow(0 0 12px rgba(var(--cyan),.8));animation:twirl 5s ease-in-out infinite}
+.gcard h2{font:italic 300 clamp(1.5rem,6vw,2.2rem)/1.25 var(--serif);margin:0 0 .6rem;text-wrap:balance}
+.gcard h2 em{color:var(--glow);text-shadow:0 0 22px rgba(var(--cyan),.45)}
+.gcard p{margin:0 0 1.4rem;color:var(--soft);font-size:.95rem;line-height:1.6;text-wrap:balance}
+.pw{position:relative;margin:0 0 .5rem}
+.pw input{width:100%;font:600 1.05rem/1 var(--sans);letter-spacing:.08em;text-align:center;color:var(--ink);padding:15px 52px 15px 52px;border-radius:999px;
+  border:1px solid rgba(var(--cyan),.35);background:rgba(4,14,36,.6);outline:0;box-shadow:0 0 24px rgba(var(--cyan),.12) inset;transition:border-color .3s,box-shadow .3s}
+.pw input::placeholder{color:rgba(143,180,217,.6);letter-spacing:.04em;font-weight:400}
+.pw input:focus{border-color:var(--glow);box-shadow:0 0 0 3px rgba(var(--cyan),.18),0 0 24px rgba(var(--cyan),.18) inset}
+.eye{position:absolute;right:8px;top:50%;width:38px;height:38px;margin-top:-19px;border:0;border-radius:50%;background:none;color:var(--soft);cursor:pointer;display:grid;place-items:center}
+.eye:hover{color:var(--glow)}
+.eye svg{width:20px;height:20px}
+.err{min-height:1.4em;margin:0 0 1rem!important;font-size:.88rem!important;color:#ffb4c4!important}
+.pw.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.go{font:700 1rem/1 var(--sans);letter-spacing:.05em;color:#06223a;background:linear-gradient(#e9fdff,#9eeeff);border:0;border-radius:999px;padding:15px 36px;cursor:pointer;touch-action:manipulation;
+  box-shadow:0 0 28px 4px rgba(var(--cyan),.45);transition:transform .2s,filter .2s}
+.go:hover{filter:brightness(1.06)}.go:active{transform:scale(.97)}
+.go:focus-visible,.opt:focus-visible,.tbtn:focus-visible,.eye:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:0 0 1.5rem}
+.opt{display:inline-flex;align-items:center;gap:.6rem;font:700 .95rem/1 var(--sans);color:var(--ink);padding:14px 22px;border-radius:999px;cursor:pointer;touch-action:manipulation;
+  border:1px solid rgba(var(--cyan),.4);background:rgba(4,14,36,.6);transition:background .3s,box-shadow .3s,border-color .3s}
+.opt svg{width:18px;height:18px}
+.opt:hover{border-color:var(--glow)}
+.opt[aria-pressed="true"]{background:rgba(var(--cyan),.2);border-color:var(--glow);box-shadow:0 0 22px rgba(var(--cyan),.4)}
+.note{font-size:.82rem!important;margin:-.6rem 0 1.4rem!important;opacity:.85}
+.tools{position:fixed;z-index:40;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(12px,env(safe-area-inset-right,0px));display:flex;gap:8px;transition:opacity .9s var(--ease)}
+.tools[hidden]{display:none}
+.tbtn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink);padding:0;touch-action:manipulation;
+  border:1px solid rgba(var(--cyan),.35);background:rgba(4,12,32,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:border-color .3s,box-shadow .3s}
+.tbtn svg{width:19px;height:19px}
+.tbtn:hover{border-color:var(--glow)}
+.tbtn[aria-pressed="true"]{border-color:var(--glow);box-shadow:0 0 16px rgba(var(--cyan),.45);color:var(--glow)}
+.tbtn[hidden],.opt[hidden]{display:none}
+#frame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:25;background:#000;opacity:0;pointer-events:none;transition:opacity 1.3s var(--ease)}
+#frame.show{opacity:1;pointer-events:auto}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);z-index:50;max-width:min(380px,calc(100% - 32px));transform:translate(-50%,14px);opacity:0;pointer-events:none;text-align:center;
+  font:600 .88rem/1.45 var(--sans);color:var(--ink);padding:12px 18px;border-radius:16px;border:1px solid rgba(var(--cyan),.4);background:rgba(4,14,36,.85);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .4s,transform .4s var(--ease)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.gcard,.gstar{animation:none}}
+</style>
+</head>
+<body>
+<main class="welcome" id="welcome" inert>
+  <div class="sky"></div>
+  <div id="stars"></div>
+  <div class="galaxy"></div>
+  <div class="meteor" style="top:9%;left:88%;--dur:11s;--dl:4s"></div>
+  <div class="meteor" style="top:22%;left:64%;--dur:17s;--dl:12s"></div>
+  <div class="hzglow"></div>
+  <div class="beam"></div>
+  <svg class="lh" viewBox="0 0 14 50" aria-hidden="true"><path d="M5 6h4l2.4 44H2.6z M3.5 6h7l-1-3h-5z" fill="#03060f"/></svg>
+  <div class="lamp"></div>
+  <svg class="boat" viewBox="0 0 24 18" aria-hidden="true"><path d="M12 1L20 13H12z M10 3L4 13h6z M2 14h20l-3 3H5z" fill="#03060f"/></svg>
+  <div class="sea"></div>
+  <div class="seaclip"><div class="tilt" id="tilt">
+    <div class="wave" style="top:4%;--sp:64s" data-amp="5" data-per="600" data-w="10,1.2" data-fill="rgba(8,46,86,.7)"></div>
+    <div class="wave rev" style="top:17%;--sp:40s" data-amp="8" data-per="400" data-w="14,1.8" data-fill="rgba(5,32,66,.8)"></div>
+    <div class="wave" style="top:32%;--sp:24s" data-amp="10" data-per="300" data-w="20,2.4" data-fill="rgba(3,20,46,.9)"></div>
+    <div class="surge" style="top:3%;--sp:15s;--dl:0s"></div>
+    <div class="surge" style="top:16%;--sp:11s;--dl:-4s"></div>
+    <div class="surge" style="top:31%;--sp:9s;--dl:-2s"></div>
+    <div class="surge" style="top:31%;--sp:13s;--dl:-8s"></div>
+    <div class="surge" style="top:48%;--sp:8s;--dl:-3s"></div>
+    <div class="tide"><div class="wave" style="--sp:36s" id="shore"></div></div>
+  </div></div>
+  <svg id="palmdefs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="palmg" fill="none" stroke="#02050d" stroke-linecap="round"><path d="M100 300C96 230 112 160 150 90" stroke-width="10"/><path d="M150 90C120 52 78 58 40 104" stroke-width="6"/><path d="M150 90C138 48 118 28 80 24" stroke-width="6"/><path d="M150 90C180 52 214 62 236 106" stroke-width="6"/><path d="M150 90C172 70 202 86 208 128" stroke-width="5"/><path d="M150 90C128 76 104 96 98 132" stroke-width="5"/><path d="M150 90C160 50 188 30 226 36" stroke-width="5"/></g></defs></svg>
+  <div class="palm l" aria-hidden="true"><svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMax meet"><use href="#palmg"/></svg></div>
+  <div class="palm r" aria-hidden="true"><svg viewBox="0 0 240 300" preserveAspectRatio="xMidYMax meet"><use href="#palmg"/></svg></div>
+  <div class="rocks" aria-hidden="true"><svg viewBox="0 0 180 64" preserveAspectRatio="xMidYMax meet"><path d="M0 64C8 24 38 12 60 32C74 6 112 8 126 42C140 30 168 38 180 64Z" fill="#02050d" stroke="rgba(80,230,255,.3)" stroke-width="1.5"/></svg></div>
+  <div id="ripples"></div>
+  <div id="fall" aria-hidden="true"></div>
+
+  <section class="stage" id="s1">
+    <div class="top">
+      <p class="date fade" style="--base:.4s">December 16, 2026</p>
+      <h1 class="line one" data-split style="--base:1.4s">I could’ve simply wished you a happy birthday...</h1>
+      <p class="line two" data-split style="--base:4.4s">But I wanted to make something a little more special.</p>
+    </div>
+    <div class="bottom">
+      <button class="starbtn" id="open" type="button">
+        <span class="halo"></span>
+        <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="stg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#8eeeff"/></linearGradient></defs><path d="M32 3l8 20 21 1.6-16.4 13.6L50 59 32 47.4 14 59l5.4-20.8L3 24.6 24 23z" fill="url(#stg)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="lbl">Open Your Little Surprise</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="stage" id="s2" hidden aria-live="polite">
+    <div class="top"><p class="line three" data-split style="--base:.6s">Before we get to your special day, let’s go back to where our story began...</p></div>
+    <div class="bottom"><button class="moonbtn" id="begin" type="button">Let’s Begin →</button></div>
+  </section>
+
+  <div class="wash" id="wash" aria-hidden="true">
+    <svg viewBox="0 0 1200 90" preserveAspectRatio="none"><path d="M0 90V44Q50 8 100 44T200 44T300 44T400 44T500 44T600 44T700 44T800 44T900 44T1000 44T1100 44T1200 44V90Z" fill="#c9fbff"/><path d="M0 44Q50 8 100 44T200 44T300 44T400 44T500 44T600 44T700 44T800 44T900 44T1000 44T1100 44T1200 44" fill="none" stroke="#fff" stroke-width="5" vector-effect="non-scaling-stroke"/></svg>
+    <div class="body"></div>
+  </div>
+  <div class="next" id="next" aria-hidden="true">Opening our world…</div>
+</main>
+
+
+<!-- password gate -->
+<div class="veil" id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+  <form class="gcard" id="gform" autocomplete="off" novalidate>
+    <svg class="gstar" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gstg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#8eeeff"/></linearGradient></defs><path d="M32 3l8 20 21 1.6-16.4 13.6L50 59 32 47.4 14 59l5.4-20.8L3 24.6 24 23z" fill="url(#gstg)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <h2 id="gt">A little <em>secret</em> first</h2>
+    <p>This surprise is only for one person. Say the magic words to come in.</p>
+    <div class="pw" id="pw">
+      <input id="pass" type="password" placeholder="the secret words" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Password" aria-describedby="perr">
+      <button class="eye" id="eye" type="button" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    </div>
+    <p class="err" id="perr" role="alert" aria-live="assertive"></p>
+    <button class="go" type="submit">Unlock ✦</button>
+  </form>
+</div>
+
+<!-- full screen + sound suggestion (shown after the right password) -->
+<div class="veil" id="setup" role="dialog" aria-modal="true" aria-labelledby="st" hidden>
+  <div class="gcard">
+    <svg class="gstar" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gstg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#8eeeff"/></linearGradient></defs><path d="M32 3l8 20 21 1.6-16.4 13.6L50 59 32 47.4 14 59l5.4-20.8L3 24.6 24 23z" fill="url(#gstg2)" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+    <h2 id="st">Best experienced <em>like a movie</em></h2>
+    <p>Go full screen and turn the sound on, then step inside.</p>
+    <div class="row">
+      <button class="opt" id="ofs" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+      <button class="opt" id="osn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Turn sound on</span></button>
+    </div>
+    <p class="note" id="fsnote" hidden>This browser may not allow full screen. On iPhone, tap Share → Add to Home Screen.</p>
+    <button class="go" id="enter" type="button">Continue ›</button>
+  </div>
+</div>
+
+<!-- controls that stay on every page of the site -->
+<div class="tools" id="tools" hidden>
+  <button class="tbtn" id="tsn" type="button" aria-pressed="false" aria-label="Turn sound on" title="Sound"></button>
+  <button class="tbtn" id="tfs" type="button" aria-pressed="false" aria-label="Full screen" title="Full screen"></button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- later pages load here so full screen + music carry on -->
+<iframe id="frame" title="Our story" allow="fullscreen; autoplay"></iframe>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const root = $("welcome"), NS = "http://www.w3.org/2000/svg";
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  /* ===== NAVIGATION HANDLER: "Let's Begin" opens the next page inside this page,
+     so full screen and the music keep going. Change NEXT_PAGE to point elsewhere. ===== */
+  const NEXT_PAGE = "timeline.html";
+  function goToOurStory(){
+    document.dispatchEvent(new CustomEvent("welcome:begin"));
+    $("s2").style.opacity = 0;
+    setTimeout(() => { $("s2").hidden = true; $("next").classList.add("show"); loadNext(); }, 900);
+  }
+  function loadNext(){
+    const f = $("frame");
+    f.addEventListener("load", () => {
+      f.classList.add("show");
+      try { f.contentWindow.focus(); } catch (e) {}
+      setTimeout(() => { $("next").classList.remove("show"); root.style.visibility = "hidden"; }, 1400);
+    }, { once: true });
+    f.src = NEXT_PAGE;
+  }
+
+  /* ===== word split ===== */
+  document.querySelectorAll("[data-split]").forEach(el => {
+    const words = el.textContent.trim().split(/\s+/);
+    el.setAttribute("aria-label", words.join(" ")); el.textContent = "";
+    words.forEach((word, i) => {
+      const w = document.createElement("span"); w.className = "w"; w.style.setProperty("--i", i); w.setAttribute("aria-hidden", "true");
+      const s = document.createElement("span"); s.textContent = word + (i < words.length - 1 ? " " : "");
+      w.appendChild(s); el.appendChild(w);
+    });
+  });
+
+  /* ===== waves (path repeats every `per`, so a -50% slide loops seamlessly) ===== */
+  const waveD = (amp, per, y, close) => {
+    let d = `M0 ${y} Q${per / 4} ${y - amp} ${per / 2} ${y}`;
+    for (let x = per; x <= 2400; x += per / 2) d += ` T${x} ${y}`;
+    return close ? d + " L2400 100 L0 100Z" : d;
+  };
+  const crest = (amp, per, y, c, w1, w2) => `<g class="crest"><path d="${waveD(amp, per, y, false)}" fill="none" stroke="rgba(80,230,255,.26)" stroke-width="${w1}" vector-effect="non-scaling-stroke"/><path d="${waveD(amp, per, y, false)}" fill="none" stroke="${c}" stroke-width="${w2}" vector-effect="non-scaling-stroke"/></g>`;
+  const svgWave = (host, amp, per, fill, w, shore) => {
+    const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 2400 100"); s.setAttribute("preserveAspectRatio", "none");
+    s.innerHTML = shore
+      ? `<defs><linearGradient id="sand" x2="0" y2="1"><stop offset="0" stop-color="#16314a"/><stop offset=".45" stop-color="#0b1c30"/><stop offset="1" stop-color="#050a16"/></linearGradient></defs><path d="${waveD(amp, per, 24, true)}" fill="url(#sand)"/>${crest(amp, per, 18, "rgba(210,252,255,.95)", 22, 3)}`
+      : `<path d="${waveD(amp, per, 40, true)}" fill="${fill}"/>${crest(amp, per, 40, "rgba(150,250,255,.85)", w[0], w[1])}`;
+    host.appendChild(s);
+  };
+  document.querySelectorAll(".wave[data-amp]").forEach(w => svgWave(w, +w.dataset.amp, +w.dataset.per, w.dataset.fill, w.dataset.w.split(",")));
+  svgWave($("shore"), 7, 600, "", null, true);
+
+  /* ===== stars + plankton (a second set fades in when the scene "awakens") ===== */
+  const mk = (host, cls, n, css) => { for (let i = 0; i < n; i++) { const e = document.createElement("div"); e.className = cls; e.style.cssText = css(); host.appendChild(e); } };
+  const starCss = () => `left:${rnd(1, 99).toFixed(1)}%;top:${rnd(1, 52).toFixed(1)}%;width:${rnd(1, 2.4).toFixed(1)}px;height:${rnd(1, 2.4).toFixed(1)}px;--o:${rnd(.4, 1).toFixed(2)};--d:${rnd(1.8, 4.5).toFixed(1)}s;--dl:${(-rnd(0, 4)).toFixed(1)}s`;
+  mk($("stars"), "star", 55, starCss); mk($("stars"), "star late", 40, starCss);
+  const plCss = () => `left:${rnd(0, 100).toFixed(1)}%;top:${rnd(2, 66).toFixed(1)}%;--s:${rnd(2, 4.2).toFixed(1)}px;--d:${rnd(2.2, 5).toFixed(1)}s;--dl:${(-rnd(0, 5)).toFixed(1)}s;--dx:${rnd(-10, 10).toFixed(0)}px`;
+  mk($("tilt"), "plank", 36, plCss); mk($("tilt"), "plank late", 38, plCss);
+
+  /* ===== water reacts: ripples + sparks ===== */
+  const host = $("ripples");
+  function ripple(x, y, delay = 0) {
+    if (reduce) return;
+    setTimeout(() => { if (host.children.length > 14) host.firstChild.remove();
+      const r = document.createElement("div"); r.className = "ripple"; r.style.left = x + "px"; r.style.top = y + "px";
+      host.appendChild(r); setTimeout(() => r.remove(), 1800); }, delay);
+  }
+  function splash(x, y, n) {
+    if (reduce) return;
+    for (let i = 0; i < n; i++) {
+      const d = document.createElement("i"); d.className = "spark"; d.style.left = x + "px"; d.style.top = y + "px"; host.appendChild(d);
+      const a = rnd(Math.PI * 1.05, Math.PI * 1.95), dist = rnd(30, 120);
+      d.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${Math.cos(a) * dist}px,${Math.sin(a) * dist}px) scale(.3)`, opacity: 0 }],
+        { duration: rnd(700, 1200), easing: "cubic-bezier(.2,.7,.4,1)" }).onfinish = () => d.remove();
+    }
+  }
+  root.addEventListener("pointerdown", e => { if (!e.target.closest("button") && e.clientY > innerHeight * .56) ripple(e.clientX, e.clientY); });
+
+
+  /* ===== the star falls from the sky and lands on the shore ===== */
+  const open = $("open"), icon = () => open.querySelector("svg").getBoundingClientRect();
+  function land(x, y) {
+    open.classList.add("show", "landed"); splash(x, y, 18); ripple(x, y); ripple(x, y, 220); ripple(x, y, 460);
+  }
+  function fall() {
+    const r = icon(), tx = r.left + r.width / 2, ty = r.top + r.height / 2;
+    if (reduce) { open.classList.add("show"); return; }
+    const sx = Math.min(innerWidth + 60, tx + innerWidth * .3), sy = -40, a = Math.atan2(ty - sy, tx - sx), L = 170, el = $("fall");
+    const tr = (x, y) => `translate(${x - L}px,${y - 2}px) rotate(${a}rad)`;
+    el.style.display = "block";
+    el.animate([{ transform: tr(sx, sy) }, { transform: tr(tx, ty) }], { duration: 1500, easing: "cubic-bezier(.35,0,.75,1)", fill: "forwards" })
+      .onfinish = () => { el.style.display = "none"; land(tx, ty); };
+  }
+  function startScene(){ requestAnimationFrame(() => $("s1").classList.add("on")); setTimeout(fall, reduce ? 1500 : 6100); }
+
+  /* ===== Button 1: the star bursts, a wave of light sweeps up, the sea wakes ===== */
+  function swap() {
+    $("s1").hidden = true; $("s2").hidden = false; root.classList.add("awake");
+    requestAnimationFrame(() => $("s2").classList.add("on"));
+    setTimeout(() => $("begin").focus({ preventScroll: true }), reduce ? 1200 : 6200);
+  }
+  open.addEventListener("click", () => {
+    open.disabled = true; open.classList.add("burst");
+    if (reduce) { $("s1").style.opacity = 0; setTimeout(swap, 700); return; }
+    const r = icon(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    splash(x, y, 28); ripple(x, y); ripple(x, y, 200); ripple(x, y, 400);
+    setTimeout(() => {
+      const H = innerHeight, w = $("wash"); w.style.height = H * 2.6 + "px"; w.style.display = "block";
+      w.animate([{ transform: `translateY(${H}px)` }, { transform: `translateY(${-H * 2.6}px)` }], { duration: 2700, easing: "cubic-bezier(.5,0,.4,1)", fill: "forwards" })
+        .onfinish = () => { w.style.display = "none"; };
+    }, 350);
+    setTimeout(swap, 1500);
+  });
+
+  /* ===== Button 2: the moon ===== */
+  $("begin").addEventListener("click", () => { $("begin").disabled = true; goToOurStory(); });
+
+  /* ============ ENTRY: password -> full screen + sound suggestion -> scene ============ */
+  const PASSWORD = "vada paav";
+  const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  /* ---- full screen ---- */
+  const de = document.documentElement;
+  const fsOK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const ICON_FS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  const ICON_FS_EXIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>';
+  const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+  const ICON_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>';
+  let toastT;
+  function toast(msg){ const el = $("toast"); el.textContent = msg; el.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 5000); }
+  const FS_HELP = /iPhone|iPod|iPad/.test(navigator.userAgent)
+    ? "iPhone/iPad Safari doesn’t allow full screen. Tap Share → Add to Home Screen, then open from there for a full-screen view."
+    : "This browser blocked full screen. Try Chrome, Edge or Firefox, or press F11.";
+  function toggleFullscreen(){
+    if (!fsOK) { toast(FS_HELP); return; }
+    try {
+      let p;
+      if (fsEl()) p = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else p = (de.requestFullscreen || de.webkitRequestFullscreen).call(de);
+      if (p && p.catch) p.catch(() => toast(FS_HELP));
+    } catch (e) { toast(FS_HELP); }
+  }
+
+  /* ---- sound: built-in ocean waves. To use your own song, set TRACK.src to a file URL or data: URI ---- */
+  const TRACK = { name: "Ocean waves", src: "" };
+  let ac, master, soundOn = false;
+  const au = new Audio(); au.loop = true;
+  function waves(){
+    if (ac) return;
+    ac = new (window.AudioContext || window.webkitAudioContext)();
+    const n = ac.sampleRate * 3, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); let l = 0;
+    for (let i = 0; i < n; i++) { l = (l + .02 * (Math.random() * 2 - 1)) / 1.02; d[i] = l * 3.5; }
+    const s = ac.createBufferSource(); s.buffer = b; s.loop = true;
+    const f = ac.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 700;
+    const wg = ac.createGain(); wg.gain.value = .5;
+    const o = ac.createOscillator(), og = ac.createGain(); o.frequency.value = .11; og.gain.value = .3; o.connect(og); og.connect(wg.gain);
+    master = ac.createGain(); master.gain.value = 0;
+    s.connect(f); f.connect(wg); wg.connect(master); master.connect(ac.destination); s.start(); o.start();
+  }
+  function applySound(){
+    try {
+      if (master) master.gain.setTargetAtTime(0, ac.currentTime, .15);
+      au.pause();
+      if (soundOn) {
+        if (TRACK.src) { if (au.getAttribute("src") !== TRACK.src) au.src = TRACK.src; au.play().catch(() => {}); }
+        else { waves(); ac.resume(); master.gain.setTargetAtTime(.25, ac.currentTime, .4); }
+      }
+    } catch (e) {}
+  }
+
+  /* ---- keep every button in step ---- */
+  function sync(){
+    const full = !!fsEl();
+    $("ofs").setAttribute("aria-pressed", full); $("ofs").lastElementChild.textContent = full ? "Exit full screen" : "Full screen";
+    $("osn").setAttribute("aria-pressed", soundOn); $("osn").lastElementChild.textContent = soundOn ? "Sound is on ✓" : "Turn sound on";
+    $("tfs").setAttribute("aria-pressed", full); $("tfs").innerHTML = full ? ICON_FS_EXIT : ICON_FS;
+    $("tfs").setAttribute("aria-label", full ? "Exit full screen" : "Full screen"); $("tfs").title = full ? "Exit full screen" : "Full screen";
+    $("tsn").setAttribute("aria-pressed", soundOn); $("tsn").innerHTML = soundOn ? ICON_ON : ICON_OFF;
+    $("tsn").setAttribute("aria-label", soundOn ? "Turn sound off" : "Turn sound on"); $("tsn").title = soundOn ? "Sound on" : "Sound off";
+  }
+  const toggleSound = () => { soundOn = !soundOn; applySound(); sync(); };
+  $("ofs").addEventListener("click", toggleFullscreen);
+  $("tfs").addEventListener("click", toggleFullscreen);
+  $("osn").addEventListener("click", toggleSound);
+  $("tsn").addEventListener("click", toggleSound);
+  document.addEventListener("fullscreenchange", sync);
+  document.addEventListener("webkitfullscreenchange", sync);
+  document.addEventListener("visibilitychange", () => { if (document.hidden) { au.pause(); if (master) master.gain.value = 0; } else if (soundOn) applySound(); });
+  if (!fsOK) $("fsnote").hidden = false;
+  sync();
+
+  /* ---- password gate ---- */
+  const pass = $("pass"), perr = $("perr");
+  setTimeout(() => pass.focus({ preventScroll: true }), 400);
+  $("eye").addEventListener("click", () => {
+    const show = pass.type === "password"; pass.type = show ? "text" : "password";
+    $("eye").setAttribute("aria-pressed", show); $("eye").setAttribute("aria-label", show ? "Hide password" : "Show password"); pass.focus();
+  });
+  pass.addEventListener("input", () => { perr.textContent = ""; });
+  $("gform").addEventListener("submit", e => {
+    e.preventDefault();
+    if (norm(pass.value) === norm(PASSWORD)) {
+      $("gate").classList.add("out");
+      setTimeout(() => { $("gate").hidden = true; }, 900);
+      const v = $("setup"); v.hidden = false; v.style.opacity = 0;
+      requestAnimationFrame(() => requestAnimationFrame(() => { v.style.opacity = ""; }));
+      $("tools").hidden = false;
+      setTimeout(() => $("enter").focus({ preventScroll: true }), 300);
+    } else {
+      perr.textContent = "Not quite… try again.";
+      const box = $("pw"); box.classList.remove("shake"); void box.offsetWidth; box.classList.add("shake");
+      pass.select();
+    }
+  });
+
+  /* ---- continue: the scene starts only now ---- */
+  $("enter").addEventListener("click", () => {
+    $("setup").classList.add("out");
+    setTimeout(() => { $("setup").hidden = true; }, 900);
+    root.inert = false;
+    startScene();
+  });
+})();
+</script>
+</body>
+</html>
